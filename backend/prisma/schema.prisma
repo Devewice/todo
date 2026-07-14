@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id            Int      @id @default(autoincrement())
+  nombre        String   @db.VarChar(100)
+  email         String   @unique @db.VarChar(255)
+  password      String   @db.VarChar(255)
+  fechaCreacion DateTime @default(now()) @map("fecha_creacion") @db.Timestamptz(6)
+  tareas        Tarea[]
+
+  @@map("usuarios")
+}
+
+model EstadoTarea {
+  id     Int     @id @default(autoincrement())
+  codigo String  @unique @db.VarChar(50)
+  nombre String  @db.VarChar(100)
+  tareas Tarea[]
+
+  @@map("estados_tarea")
+}
+
+model Tarea {
+  id                 Int              @id @default(autoincrement())
+  usuarioId          Int              @map("usuario_id")
+  estadoId           Int              @map("estado_id")
+  titulo             String           @db.VarChar(255)
+  descripcion        String?
+  fechaCreacion      DateTime         @default(now()) @map("fecha_creacion") @db.Timestamptz(6)
+  fechaActualizacion DateTime         @default(now()) @updatedAt @map("fecha_actualizacion") @db.Timestamptz(6)
+  usuario            Usuario          @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  estado             EstadoTarea      @relation(fields: [estadoId], references: [id], onDelete: Restrict)
+  historial          HistorialTarea[]
+
+  @@index([usuarioId])
+  @@index([estadoId])
+  @@map("tareas")
+}
+
+model HistorialTarea {
+  id            Int      @id @default(autoincrement())
+  tareaId       Int      @map("tarea_id")
+  accion        String   @db.VarChar(50)
+  valorAnterior String?  @map("valor_anterior") @db.VarChar(255)
+  valorNuevo    String?  @map("valor_nuevo") @db.VarChar(255)
+  fecha         DateTime @default(now()) @db.Timestamptz(6)
+  tarea         Tarea    @relation(fields: [tareaId], references: [id], onDelete: Cascade)
+
+  @@index([tareaId])
+  @@map("historial_tarea")
+}

@@ -1,0 +1,72 @@
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+}
+
+.tag-pill {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  border-radius: var(--radius-sm);
+}
+
+.tag-pill--pending {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.tag-pill--done {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.flash {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 100;
+  width: min(360px, calc(100vw - 2rem));
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  box-shadow: 0 12px 32px var(--shadow);
+  backdrop-filter: blur(12px);
+  animation: flash-in 0.2s ease-out;
+}
+
+.flash--error {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.flash--success {
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  border: 1px solid rgba(0, 230, 118, 0.25);
+}
+
+.loading {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@keyframes flash-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .flash {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}

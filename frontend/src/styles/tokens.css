@@ -1,0 +1,103 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root,
+[data-theme='dark'] {
+  --bg: #060a08;
+  --surface: #0e1210;
+  --surface-raised: #141a17;
+  --border: #1e2a24;
+  --border-glow: rgba(0, 230, 118, 0.22);
+  --text: #e8f0eb;
+  --muted: #7d8f86;
+  --accent: #00e676;
+  --accent-bright: #5cff95;
+  --accent-dim: #00b35a;
+  --accent-soft: rgba(0, 230, 118, 0.12);
+  --accent-glow: rgba(0, 255, 136, 0.35);
+  --accent-on: #041a0e;
+  --accent-btn: #00c45a;
+  --accent-btn-hover: #00e676;
+  --blue: #4d9fff;
+  --blue-soft: rgba(77, 159, 255, 0.1);
+  --warning: #facc15;
+  --warning-soft: rgba(250, 204, 21, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --glass: rgba(18, 21, 28, 0.72);
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='light'] {
+  --bg: #f3f7f4;
+  --surface: #ffffff;
+  --surface-raised: #eef4f0;
+  --border: #d5e0d9;
+  --border-glow: rgba(0, 150, 80, 0.28);
+  --text: #122018;
+  --muted: #5d7267;
+  --accent: #00a85a;
+  --accent-bright: #00884a;
+  --accent-dim: #007a42;
+  --accent-soft: rgba(0, 168, 90, 0.12);
+  --accent-glow: rgba(0, 168, 90, 0.2);
+  --accent-on: #ffffff;
+  --accent-btn: #00a85a;
+  --accent-btn-hover: #00c45a;
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.12);
+  --warning: #a16207;
+  --warning-soft: rgba(202, 138, 4, 0.14);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --glass: rgba(255, 255, 255, 0.86);
+  --shadow: rgba(16, 40, 28, 0.08);
+}
+
+:root {
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+[data-theme='light'] .ambient {
+  opacity: 0.35;
+}
